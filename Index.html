@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy New Year 2027 ❤️ Family Wishes</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #050510; color: #fff; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; user-select: none; }
+body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 0%, #141433 0%, #050510 70%); z-index: 0; }
+#particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#app { position: fixed; inset: 0; z-index: 2; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; overflow-x: hidden; padding: 20px; animation: screenIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes screenIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+
+/* ============ SIGNATURE (Best Wishes By Himanshu) ============ */
+.signature {
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 215, 0, 0.85);
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
+  margin-top: 14px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 215, 0, 0.32);
+  background: rgba(255, 215, 0, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: sigFade 1.2s cubic-bezier(0.16,1,0.3,1) both;
+  white-space: nowrap;
+}
+.signature::before { content: '✨'; font-size: 1em; filter: drop-shadow(0 0 8px #ffd700); }
+.signature::after  { content: '✨'; font-size: 1em; filter: drop-shadow(0 0 8px #ffd700); }
+@keyframes sigFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* countdown signature */
+.countdown-signature { margin-top: 22px; }
+
+/* family footer signature */
+.family-footer-signature {
+  margin-top: 40px;
+  margin-bottom: 10px;
+  animation: sigFade 1.2s cubic-bezier(0.16,1,0.3,1) 0.75s both;
+}
+
+/* final signature — more prominent */
+.final-signature {
+  margin-top: 8px;
+  font-size: clamp(0.85rem, 2.6vw, 1.05rem);
+  padding: 10px 24px;
+  border: 1.5px solid rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,107,157,0.12));
+  box-shadow: 0 0 28px rgba(255, 215, 0, 0.4), inset 0 0 14px rgba(255, 215, 0, 0.08);
+  animation: sigFade 1.2s cubic-bezier(0.16,1,0.3,1) 1s both, sigGlow 2.6s ease-in-out infinite 1.2s;
+}
+@keyframes sigGlow {
+  0%, 100% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.4), inset 0 0 12px rgba(255, 215, 0, 0.08); }
+  50%      { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), inset 0 0 20px rgba(255, 215, 0, 0.18); }
+}
+
+/* ============ COUNTDOWN ============ */
+.countdown-screen { background: radial-gradient(ellipse at 50% 0%, #1a1a4e 0%, #050510 70%); }
+.countdown-content { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; position: relative; z-index: 3; max-width: 900px; width: 100%; }
+.countdown-badge { font-size: clamp(0.85rem, 2.5vw, 1.1rem); letter-spacing: 4px; text-transform: uppercase; color: #ffd700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.6); animation: badgePulse 2.5s ease-in-out infinite; }
+@keyframes badgePulse { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+.countdown-title { font-size: clamp(2rem, 7vw, 3.6rem); font-weight: 800; background: linear-gradient(135deg, #fff 0%, #ffd700 50%, #ff6b9d 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.4)); letter-spacing: -1px; }
+.countdown-subtitle { font-size: clamp(0.95rem, 2.5vw, 1.15rem); color: rgba(255, 255, 255, 0.65); letter-spacing: 1px; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; width: 100%; max-width: 720px; }
+.countdown-unit { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 215, 0, 0.22); border-radius: 18px; padding: 18px 8px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08); position: relative; overflow: hidden; transition: transform 0.3s ease; }
+.countdown-unit::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), transparent 60%); pointer-events: none; }
+.countdown-unit:hover { transform: translateY(-3px); }
+.countdown-num { font-size: clamp(1.6rem, 6vw, 2.8rem); font-weight: 800; color: #ffd700; text-shadow: 0 0 24px rgba(255, 215, 0, 0.7); font-variant-numeric: tabular-nums; line-height: 1; }
+.countdown-label { font-size: clamp(0.65rem, 2vw, 0.82rem); text-transform: uppercase; letter-spacing: 2px; color: rgba(255, 255, 255, 0.55); margin-top: 8px; }
+.countdown-note { font-size: clamp(0.85rem, 2.2vw, 1rem); color: rgba(255, 255, 255, 0.55); font-style: italic; margin-top: 10px; }
+
+/* ============ CELEBRATION ============ */
+.celebration-screen { background: radial-gradient(ellipse at 50% 30%, #2a1a4e 0%, #0a0510 70%); text-align: center; }
+.celebration-content { display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 3; padding: 20px; }
+.celebration-happy { font-size: clamp(1.6rem, 7vw, 3.2rem); font-weight: 900; background: linear-gradient(135deg, #ffd700 0%, #ff6b9d 50%, #ffd700 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6)); animation: glowPulse 2s ease-in-out infinite, letterPop 0.8s cubic-bezier(0.16,1,0.3,1) both; line-height: 1.1; }
+@keyframes glowPulse { 0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5)); } 50% { filter: drop-shadow(0 0 45px rgba(255, 215, 0, 0.9)); } }
+@keyframes letterPop { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.celebration-welcome { font-size: clamp(1rem, 3.5vw, 1.35rem); color: rgba(255, 255, 255, 0.85); font-weight: 400; letter-spacing: 0.5px; animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s both; }
+.celebration-fireworks-emoji { font-size: clamp(3rem, 12vw, 6rem); animation: floatEmoji 3s ease-in-out infinite; }
+@keyframes floatEmoji { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============ FAMILY SELECTION ============ */
+.family-screen { justify-content: flex-start; padding: 40px 20px; }
+.family-content { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 1200px; z-index: 3; }
+.family-title { font-size: clamp(1.5rem, 4.5vw, 2.4rem); font-weight: 800; background: linear-gradient(135deg, #fff 0%, #ffd700 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-align: center; filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.35)); animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+.family-subtitle { font-size: clamp(0.85rem, 2.5vw, 1.05rem); color: rgba(255, 255, 255, 0.6); text-align: center; margin-bottom: 30px; animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
+.family-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; max-width: 1100px; }
+.family-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px 14px; border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, 0.15); background: var(--card-gradient); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; overflow: hidden; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.35s ease; animation: cardIn 0.7s cubic-bezier(0.16,1,0.3,1) both; color: #fff; font-family: inherit; min-height: 145px; text-align: center; }
+.family-card:nth-child(1) { animation-delay: 0.04s; }
+.family-card:nth-child(2) { animation-delay: 0.09s; }
+.family-card:nth-child(3) { animation-delay: 0.14s; }
+.family-card:nth-child(4) { animation-delay: 0.19s; }
+.family-card:nth-child(5) { animation-delay: 0.24s; }
+.family-card:nth-child(6) { animation-delay: 0.29s; }
+.family-card:nth-child(7) { animation-delay: 0.34s; }
+.family-card:nth-child(8) { animation-delay: 0.39s; }
+.family-card:nth-child(9) { animation-delay: 0.44s; }
+.family-card:nth-child(10) { animation-delay: 0.49s; }
+.family-card:nth-child(11) { animation-delay: 0.54s; }
+.family-card:nth-child(12) { animation-delay: 0.59s; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.family-card::before { content: ''; position: absolute; inset: 0; border-radius: 22px; padding: 2px; background: linear-gradient(135deg, var(--card-primary), transparent 40%, var(--card-primary)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.6; transition: opacity 0.35s ease; pointer-events: none; }
+.family-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--card-glow); border-color: transparent; }
+.family-card:hover::before { opacity: 1; }
+.family-card:active { transform: translateY(-4px) scale(0.99); }
+.family-card-emoji { font-size: clamp(2rem, 6vw, 2.6rem); filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4)); transition: transform 0.35s ease; }
+.family-card:hover .family-card-emoji { transform: scale(1.15) rotate(-5deg); }
+.family-card-name { font-size: clamp(0.82rem, 2.4vw, 1rem); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--card-primary); text-shadow: 0 0 18px var(--card-glow); line-height: 1.2; }
+.family-card-hint { font-size: 0.68rem; color: rgba(255, 255, 255, 0.5); letter-spacing: 1px; transition: color 0.3s ease; }
+.family-card:hover .family-card-hint { color: rgba(255, 255, 255, 0.9); }
+
+/* FEATURED */
+.family-card-featured { border: 2px solid rgba(255, 215, 0, 0.55); box-shadow: 0 0 40px rgba(255, 215, 0, 0.45), inset 0 0 24px rgba(255, 215, 0, 0.12); background: linear-gradient(145deg, rgba(255,215,0,0.28), rgba(255,107,157,0.22)) !important; }
+.family-card-featured::before { background: linear-gradient(135deg, #ffd700, #ff6b9d, #ffd700, #ff6b9d, #ffd700); background-size: 300% 300%; animation: featuredBorder 3s ease infinite; opacity: 1; padding: 3px; }
+@keyframes featuredBorder { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.family-card-featured::after { content: '⭐ FEATURED'; position: absolute; top: 8px; right: 8px; font-size: 0.55rem; letter-spacing: 1px; padding: 3px 8px; background: linear-gradient(135deg, #ffd700, #ff6b9d); color: #0a0510; border-radius: 10px; font-weight: 800; z-index: 3; }
+.family-card-featured:hover { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.85); }
+
+/* ============ WISH SCREEN ============ */
+.wish-screen { justify-content: space-between; padding: 0; background-size: 200% 200% !important; animation: screenIn 0.7s cubic-bezier(0.16,1,0.3,1) both, bgShift 20s ease infinite; }
+@keyframes bgShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.wish-topbar { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; z-index: 5; flex-shrink: 0; }
+.wish-back { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; padding: 10px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.25s ease; font-family: inherit; }
+.wish-back:hover { background: rgba(255, 255, 255, 0.18); transform: translateX(-2px); }
+.wish-audio { display: flex; gap: 8px; }
+.audio-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.25s ease; font-family: inherit; }
+.audio-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.08); }
+.audio-btn.off { opacity: 0.45; filter: grayscale(0.7); }
+.wish-progress { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 20px; z-index: 5; flex-shrink: 0; }
+.wish-progress-bar { height: 5px; background: rgba(255, 255, 255, 0.12); border-radius: 10px; overflow: hidden; }
+.wish-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent, #ffd700), var(--accent2, #ff6b9d)); border-radius: 10px; transition: width 0.5s cubic-bezier(0.16,1,0.3,1); box-shadow: 0 0 12px var(--accent, #ffd700); }
+.wish-progress-text { text-align: center; font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); margin-top: 8px; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+.wish-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; max-width: 700px; width: 100%; padding: 20px; z-index: 4; min-height: 0; }
+.wish-content.left { align-items: flex-start; text-align: left; }
+.wish-content.right { align-items: flex-end; text-align: right; }
+.wish-content[data-anim="fadeScale"] { animation: fadeScale 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+.wish-content[data-anim="slideLeft"] { animation: slideLeft 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+.wish-content[data-anim="slideRight"] { animation: slideRight 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+.wish-content[data-anim="zoomIn"] { animation: zoomIn 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+.wish-content[data-anim="fadeUp"] { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes fadeScale { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: scale(1); } }
+.wish-emoji { font-size: clamp(2.8rem, 10vw, 4.5rem); filter: drop-shadow(0 0 30px var(--accent, #ffd700)); animation: floatEmoji 3s ease-in-out infinite; }
+.wish-title { font-size: clamp(1.3rem, 5.5vw, 2.4rem); font-weight: 800; line-height: 1.2; color: #fff; text-shadow: 0 0 30px var(--accent, #ffd700), 0 2px 8px rgba(0, 0, 0, 0.5); letter-spacing: -0.5px; }
+.wish-message { font-size: clamp(0.95rem, 3.2vw, 1.25rem); line-height: 1.65; color: rgba(255, 255, 255, 0.9); font-weight: 400; max-width: 600px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
+.wish-nav { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px 24px; max-width: 700px; margin: 0 auto; z-index: 5; flex-shrink: 0; }
+.wish-btn { flex: 1; padding: 14px 18px; border-radius: 50px; border: 1.5px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: clamp(0.85rem, 2.5vw, 1rem); font-weight: 700; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.16,1,0.3,1); font-family: inherit; letter-spacing: 0.5px; }
+.wish-btn.next { background: linear-gradient(135deg, var(--accent, #ffd700), var(--accent2, #ff6b9d)); border-color: transparent; color: #0a0510; box-shadow: 0 6px 24px var(--accent-glow, rgba(255, 215, 0, 0.4)); }
+.wish-btn.next:hover { transform: translateY(-2px); box-shadow: 0 10px 32px var(--accent-glow, rgba(255, 215, 0, 0.55)); }
+.wish-btn.prev:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); transform: translateX(-3px); }
+.wish-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.wish-btn:active:not(:disabled) { transform: scale(0.97); }
+
+/* ============ FINAL ============ */
+.final-screen { text-align: center; background: radial-gradient(ellipse at 50% 30%, #2a1040 0%, #050510 70%); }
+.final-content { display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 4; padding: 20px; max-width: 800px; }
+.final-emoji { font-size: clamp(3rem, 11vw, 5rem); animation: floatEmoji 2.5s ease-in-out infinite; filter: drop-shadow(0 0 30px var(--accent, #ffd700)); }
+.final-title { font-size: clamp(1.3rem, 5.5vw, 2.4rem); font-weight: 900; background: linear-gradient(135deg, #ffd700 0%, #ff6b9d 50%, #ffd700 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.7)); animation: glowPulse 2s ease-in-out infinite; line-height: 1.15; letter-spacing: -0.5px; }
+.final-name { font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 700; color: #fff; text-shadow: 0 0 24px var(--accent, #ffd700); animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
+.final-message { font-size: clamp(1rem, 3.5vw, 1.3rem); line-height: 1.6; color: rgba(255, 255, 255, 0.92); font-weight: 400; max-width: 600px; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.4s both; padding: 0 10px; }
+.final-love { font-size: clamp(0.9rem, 2.8vw, 1.05rem); color: #ffd700; font-style: italic; letter-spacing: 1px; margin-top: 4px; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.6s both; text-shadow: 0 0 16px rgba(255, 215, 0, 0.6); }
+.final-buttons { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.8s both; }
+.final-btn { padding: 14px 24px; border-radius: 50px; font-size: clamp(0.88rem, 2.6vw, 1.02rem); font-weight: 700; cursor: pointer; border: 1.5px solid transparent; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); font-family: inherit; letter-spacing: 0.5px; }
+.final-btn.watch-again { background: linear-gradient(135deg, #ffd700, #ff6b9d); color: #0a0510; box-shadow: 0 8px 28px rgba(255, 215, 0, 0.45); }
+.final-btn.watch-again:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 36px rgba(255, 215, 0, 0.6); }
+.final-btn.back-family { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); color: #fff; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.final-btn.back-family:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-3px); }
+.final-btn:active { transform: scale(0.97); }
+.final-audio { display: flex; gap: 8px; margin-top: 10px; justify-content: center; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .family-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .family-card { min-height: 130px; padding: 20px 12px; }
+}
+@media (max-width: 640px) {
+  .family-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .family-card { min-height: 115px; padding: 18px 10px; border-radius: 18px; }
+  .family-card-emoji { font-size: 1.9rem; }
+  .family-card-name { font-size: 0.78rem; letter-spacing: 1px; }
+  .family-card-hint { font-size: 0.62rem; }
+  .family-card-featured { grid-column: span 2; min-height: 130px; }
+  .family-card-featured .family-card-emoji { font-size: 2.4rem; }
+  .family-card-featured .family-card-name { font-size: 0.9rem; letter-spacing: 1.5px; }
+  .countdown-grid { gap: 8px; }
+  .countdown-unit { padding: 14px 6px; border-radius: 14px; }
+  .signature { letter-spacing: 2px; padding: 7px 14px; }
+}
+@media (max-width: 420px) {
+  .family-grid { gap: 10px; }
+  .family-card { min-height: 105px; padding: 14px 8px; }
+  .family-card-emoji { font-size: 1.7rem; }
+  .family-card-name { font-size: 0.7rem; }
+  .wish-topbar { padding: 12px 14px; }
+  .wish-btn { padding: 12px 14px; }
+  .audio-btn { width: 38px; height: 38px; font-size: 1rem; }
+  .final-buttons { flex-direction: column; width: 100%; max-width: 300px; }
+  .final-btn { width: 100%; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .family-grid { grid-template-columns: repeat(4, 1fr); }
+  .family-card { min-height: 100px; padding: 12px; }
+  .family-card-featured { grid-column: span 1; }
+  .wish-content { gap: 10px; }
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div id="app"></div>
+<script>
+'use strict';
+
+/* ============ 12 FAMILY MEMBERS ============ */
+const FAMILY = {
+  all: {
+    id: 'all', name: 'ALL RELATIVES', emoji: '❤️', featured: true, musicMood: 'family',
+    theme: { primary: '#ffd700', secondary: '#ff6b9d', glow: 'rgba(255, 215, 0, 0.85)', cardGradient: 'linear-gradient(145deg, rgba(255,215,0,0.28), rgba(255,107,157,0.22))', bgGradient: 'linear-gradient(135deg, #3a1a2e 0%, #1a0510 50%, #3d1020 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 to My Lovely Family! ❤️', message: 'Mera pyaara parivaar hamesha khush rahe, sehatmand rahe aur har mushkil mein saath de.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Anmol Hisse 💎', message: 'आप सभी मेरे जीवन का अनमोल हिस्सा हैं। आपका प्यार और साथ मेरे लिए बहुत खास है।', anim: 'slideLeft', layout: 'left' },
+      { title: 'Khushiyan, Pyaar Aur Ekta 🌸', message: 'भगवान करे इस नए साल में हमारे पूरे परिवार में खुशियां, प्यार और एकता बनी रहे।', anim: 'slideRight', layout: 'right' },
+      { title: 'Sapne Poore Hon ✨', message: 'आप सभी के सपने पूरे हों, हर घर में खुशहाली आए और हर चेहरे पर मुस्कान बनी रहे।', anim: 'zoomIn', layout: 'center' },
+      { title: 'Family Love Forever 💝', message: 'आप सभी का प्यार और आशीर्वाद हमेशा मेरे साथ बना रहे। मैं अपने पूरे परिवार को दिल से प्यार करता हूं!<br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE MY FAMILY! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: '🎆 HAPPY NEW YEAR 2027 TO ALL MY RELATIVES! 🎆', message: 'नए साल की ढेर सारी शुभकामनाएं पूरे परिवार को! ❤️' }
+  },
+  mummy: {
+    id: 'mummy', name: 'MUMMY', emoji: '👩', musicMood: 'warm',
+    theme: { primary: '#ff6b9d', secondary: '#c44569', glow: 'rgba(255, 107, 157, 0.7)', cardGradient: 'linear-gradient(145deg, rgba(255,107,157,0.22), rgba(196,69,105,0.12))', bgGradient: 'linear-gradient(135deg, #2d0a1e 0%, #1a0510 50%, #3d1a2e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Mummy! ❤️', message: 'Aap meri duniya ki sabse pyari insaan hain. Aapko naye saal ki dher saari shubhkamnayein!', anim: 'fadeScale', layout: 'center' },
+      { title: 'Thank You Mummy ❤️', message: 'Mummy, thank you for your unconditional love, care and sacrifices. Aapne hamesha meri khushiyon ko apni khushi se pehle rakha.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Health & Happiness 🌸', message: 'Bhagwan kare aap hamesha swasth rahein, muskurati rahein aur aapki zindagi khushiyon se bhari rahe.', anim: 'slideRight', layout: 'right' },
+      { title: 'Meri Sabse Badi Taakat ❤️', message: 'Aapka pyaar meri sabse badi taakat hai. Aapke bina meri duniya adhuri hai. I am so lucky to have you!', anim: 'zoomIn', layout: 'center' },
+      { title: 'Meri Dua 🤲', message: 'Is naye saal mein meri yahi dua hai ki main aapko dher saari khushiyan doon aur hamesha aapko proud feel karwaun. <br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE YOU MUMMY! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Mummy!', message: 'आप हमेशा खुश रहें, स्वस्थ रहें और आपका आशीर्वाद हमेशा मेरे साथ बना रहे। ❤️' }
+  },
+  papa: {
+    id: 'papa', name: 'PAPA', emoji: '👨', musicMood: 'royal',
+    theme: { primary: '#ffd700', secondary: '#4a6fa5', glow: 'rgba(255, 215, 0, 0.65)', cardGradient: 'linear-gradient(145deg, rgba(74,111,165,0.28), rgba(255,215,0,0.12))', bgGradient: 'linear-gradient(135deg, #0a1a3a 0%, #050a18 50%, #1a2a4e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Papa! ❤️', message: 'Naya saal aapke liye dher saari khushiyan aur success lekar aaye.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Mere Real-Life Hero 🦸', message: 'Papa, aap mere real-life hero hain. Aapki mehnat, dedication aur sacrifices mere liye sabse badi inspiration hain.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Health & Success 🌟', message: 'Bhagwan kare aapka har din khushiyon se bhara ho. Aapko achhi sehat, sukoon aur zindagi mein bahut saari success mile.', anim: 'slideRight', layout: 'right' },
+      { title: 'Respect & Gratitude 🙏', message: 'Thank you Papa, har situation mein mera saath dene ke liye. Aapka support mere liye duniya ki sabse badi strength hai.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Mera Wada 🤝', message: 'Main hamesha mehnat karunga aur ek din aapko apni success par proud feel karwaunga. <br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE YOU PAPA! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Papa!', message: 'आपका हर सपना पूरा हो और आपके चेहरे पर हमेशा मुस्कान बनी रहे।' }
+  },
+  behan: {
+    id: 'behan', name: 'BEHAN', emoji: '👧', musicMood: 'dreamy',
+    theme: { primary: '#c8a2ff', secondary: '#ff6b9d', glow: 'rgba(200, 162, 255, 0.7)', cardGradient: 'linear-gradient(145deg, rgba(200,162,255,0.22), rgba(255,107,157,0.14))', bgGradient: 'linear-gradient(135deg, #2a1a4e 0%, #1a0a2e 50%, #3d1a4e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Meri Pyari Behan! 💖', message: 'Tumhare liye naya saal dher saari khushiyan lekar aaye.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Beautiful Memories 📸', message: 'Humari nok-jhok, hasi-mazaak aur beautiful memories hamesha special rahengi.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Dreams & Success ✨', message: 'May all your dreams come true! Naya saal tumhare liye unlimited opportunities aur success lekar aaye.', anim: 'slideRight', layout: 'right' },
+      { title: 'Happiness & Love 🌸', message: 'Tumhari life mein kabhi khushiyon ki kami na ho. Hamesha aise hi smile karti raho.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Forever Bond 💞', message: 'Chahe kitni bhi dooriyan aa jaayein, humara bond hamesha special rahega. <br><br><strong style="color:#ffd700;font-size:1.2em">LOVE YOU MERI BEHAN! 💖</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Princess!', message: 'Keep shining, keep smiling and keep achieving! 👑' }
+  },
+  bhai: {
+    id: 'bhai', name: 'BHAI', emoji: '👦', musicMood: 'energetic',
+    theme: { primary: '#00d4ff', secondary: '#ffd700', glow: 'rgba(0, 212, 255, 0.7)', cardGradient: 'linear-gradient(145deg, rgba(0,212,255,0.22), rgba(10,10,20,0.4))', bgGradient: 'linear-gradient(135deg, #0a0a1a 0%, #0a1a2e 50%, #1a1a2e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Mere Bhai! 😎', message: 'Naya saal tere liye legendary ho!', anim: 'fadeScale', layout: 'center' },
+      { title: 'Brotherhood 🤜🤛', message: 'Tu sirf mera bhai nahi, meri life ka ek special partner-in-crime hai!', anim: 'slideLeft', layout: 'left' },
+      { title: 'Success & Growth 🚀', message: 'Is naye saal mein tere saare goals achieve hon aur tu life mein bahut aage badhe.', anim: 'slideRight', layout: 'right' },
+      { title: 'Unlimited Adventures 🎮', message: 'More adventures, more laughter, more crazy memories and unlimited happiness!', anim: 'zoomIn', layout: 'center' },
+      { title: 'Special Bond 💪', message: 'Kuch bhi ho jaaye, ek bhai hamesha doosre bhai ke saath khada rahega! <br><br><strong style="color:#ffd700;font-size:1.2em">LOVE YOU BHAI! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Bro!', message: 'Make this year legendary! 🔥' }
+  },
+  bhabhi: {
+    id: 'bhabhi', name: 'BHABHI', emoji: '💕', musicMood: 'romantic',
+    theme: { primary: '#ff4d6d', secondary: '#f7e7ce', glow: 'rgba(255, 77, 109, 0.7)', cardGradient: 'linear-gradient(145deg, rgba(255,77,109,0.22), rgba(247,231,206,0.14))', bgGradient: 'linear-gradient(135deg, #3a0a1e 0%, #1a0510 50%, #3d1020 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Pyari Bhabhi Ji! 💕', message: 'Aapke liye naya saal dher saari khushiyan lekar aaye.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Special Family Bond 👨‍👩‍👧‍👦', message: 'Aap humare parivaar ka ek bahut hi khoobsurat hissa hain. Aapki presence se family aur special lagti hai.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Happiness & Success 🌟', message: 'May this year bring you endless happiness, success, good health and beautiful surprises.', anim: 'slideRight', layout: 'right' },
+      { title: 'Smile & Love 😊', message: 'Aapki smile hamesha aise hi bani rahe. Aapki zindagi ka har din pyaar aur khushiyon se bhara rahe.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Heartfelt Wishes 💝', message: 'Thank you for being such a wonderful part of our family. Aapke saare sapne poore hon aur har din special bane. <br><br><strong style="color:#ffd700;font-size:1.2em">Lots of love! 💕</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Dear Bhabhi Ji! 💕', message: 'Lots of love, happiness and beautiful memories for you!' }
+  },
+  bua: {
+    id: 'bua', name: 'BUA', emoji: '💐', musicMood: 'traditional',
+    theme: { primary: '#ffb347', secondary: '#ff6b9d', glow: 'rgba(255, 179, 71, 0.7)', cardGradient: 'linear-gradient(145deg, rgba(255,179,71,0.22), rgba(255,107,157,0.14))', bgGradient: 'linear-gradient(135deg, #3a1a1e 0%, #1a0a0e 50%, #3d1a2e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Pyari Bua Ji! 💐', message: 'Aapke liye naya saal dher saari khushiyan lekar aaye.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Love & Affection 🌺', message: 'Aapka pyaar aur apnapan mere liye bahut special hai. Thank you for always being so loving.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Health & Happiness 🌼', message: 'Bhagwan aapko achhi sehat, lambi umar aur dher saari khushiyan de.', anim: 'slideRight', layout: 'right' },
+      { title: 'Family Bond 🏡', message: 'Aap humare parivaar ka ek bahut hi special hissa hain. Aapka pyaar hamesha bana rahe.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Special Wishes 🌷', message: 'May your new year be filled with beautiful moments, peaceful days and endless happiness. <br><br><strong style="color:#ffd700;font-size:1.2em">ढेर सारा प्यार आपके लिए! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Bua Ji!', message: 'ढेर सारा प्यार और सम्मान आपके लिए। ❤️' }
+  },
+  badabhai: {
+    id: 'badabhai', name: 'BADA BHAI', emoji: '😎', musicMood: 'royal',
+    theme: { primary: '#4a90e2', secondary: '#ffd700', glow: 'rgba(74, 144, 226, 0.75)', cardGradient: 'linear-gradient(145deg, rgba(74,144,226,0.28), rgba(255,215,0,0.14))', bgGradient: 'linear-gradient(135deg, #0a1a3a 0%, #050a18 50%, #1a2a5e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Bade Bhai! 😎', message: 'Naya saal aapke liye dher saari khushiyan aur success lekar aaye.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Thank You Bade Bhai 🙏', message: 'Thank you for always guiding and supporting me. Aapka guidance hamesha mere kaam aata hai.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Har Sapna Poora Ho ✨', message: 'May you achieve every dream and goal. Aapki har mehnat rang laaye.', anim: 'slideRight', layout: 'right' },
+      { title: 'Success, Respect & Happiness 👑', message: 'May your life be filled with success, respect and happiness.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Meri Inspiration 💫', message: 'You are my inspiration and my forever support.<br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE YOU BADE BHAI! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Mere Bade Bhai! ❤️', message: 'आप हमेशा खुश रहें, सफल हों और हमारा मार्गदर्शन करते रहें।' }
+  },
+  fufaji: {
+    id: 'fufaji', name: 'FUFA JI', emoji: '🤵', musicMood: 'traditional',
+    theme: { primary: '#a06cd5', secondary: '#ffd700', glow: 'rgba(160, 108, 213, 0.75)', cardGradient: 'linear-gradient(145deg, rgba(160,108,213,0.28), rgba(255,215,0,0.14))', bgGradient: 'linear-gradient(135deg, #1a0a3a 0%, #0a0510 50%, #2a1a4e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Fufa Ji! 🤵', message: 'Naya saal aapke liye khushiyon bhara ho.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Aapka Pyaar Aur Apnapan 💐', message: 'Thank you for your love and affection. Aapka apnapan hamesha special rahega.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Health & Happiness 🌿', message: 'May you always stay healthy and happy.', anim: 'slideRight', layout: 'right' },
+      { title: 'Family Blessings 🏡', message: 'May your family always be blessed with happiness.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Success & Peace 🌟', message: 'Wishing you success, peace and beautiful memories.<br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE YOU FUFA JI! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Pyare Fufa Ji! ❤️', message: 'आपकी हँसी और आशीर्वाद हमेशा बना रहे।' }
+  },
+  chachaji: {
+    id: 'chachaji', name: 'CHACHA JI', emoji: '👨', musicMood: 'grand',
+    theme: { primary: '#3d5a80', secondary: '#ffd700', glow: 'rgba(61, 90, 128, 0.85)', cardGradient: 'linear-gradient(145deg, rgba(61,90,128,0.32), rgba(255,215,0,0.14))', bgGradient: 'linear-gradient(135deg, #0a1830 0%, #050a18 50%, #1a2a4e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Chacha Ji! 👨', message: 'Naya saal aapke liye mangalmay ho.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Aapka Pyaar Aur Guidance 🙏', message: 'Your love and guidance mean so much to me.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Sapne Poore Hon ✨', message: 'May all your dreams come true.', anim: 'slideRight', layout: 'right' },
+      { title: 'Health, Prosperity & Success 🌺', message: 'May this year bring you health, prosperity and success.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Thank You Chacha Ji 💛', message: 'Thank you for being such a wonderful part of our family.<br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE YOU CHACHA JI! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Chacha Ji! ❤️', message: 'आपकी सलाह और प्यार हमेशा हमारे साथ रहे।' }
+  },
+  chachiji: {
+    id: 'chachiji', name: 'CHACHI JI', emoji: '👩', musicMood: 'warm',
+    theme: { primary: '#ffb088', secondary: '#ff6b9d', glow: 'rgba(255, 176, 136, 0.75)', cardGradient: 'linear-gradient(145deg, rgba(255,176,136,0.28), rgba(255,107,157,0.16))', bgGradient: 'linear-gradient(135deg, #3a1a1e 0%, #1a0a0e 50%, #3d1a2e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Chachi Ji! 👩', message: 'Naya saal aapke liye pyar aur khushiyon se bhara ho.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Aapki Affection 🌸', message: 'Your affection makes our family more beautiful.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Khushiyon Bhari Zindagi 💖', message: 'May your life always be filled with happiness.', anim: 'slideRight', layout: 'right' },
+      { title: 'Health & Smile 😊', message: 'May you always stay healthy and smiling.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Dher Saara Pyaar 💕', message: 'Sending you lots of love and heartfelt wishes.<br><br><strong style="color:#ffd700;font-size:1.2em">I LOVE YOU CHACHI JI! 💕</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Pyari Chachi Ji! 💕', message: 'आपकी मुस्कान हमेशा बनी रहे और घर में खुशियां भरती रहें।' }
+  },
+  mausiji: {
+    id: 'mausiji', name: 'MAUSI JI', emoji: '🌸', musicMood: 'dreamy',
+    theme: { primary: '#e6a8d7', secondary: '#ffd700', glow: 'rgba(230, 168, 215, 0.75)', cardGradient: 'linear-gradient(145deg, rgba(230,168,215,0.28), rgba(255,215,0,0.14))', bgGradient: 'linear-gradient(135deg, #2a1a3e 0%, #1a0a2e 50%, #3d1a4e 100%)' },
+    screens: [
+      { title: 'Happy New Year 2027 Mausi Ji! 🌸', message: 'Naya saal aapke liye khushiyon bhara ho.', anim: 'fadeScale', layout: 'center' },
+      { title: 'Aapka Pyaar Aur Aashirwad 🙏', message: 'Your love and blessings are always special.', anim: 'slideLeft', layout: 'left' },
+      { title: 'Naya Din, Nayi Khushiyan 🌷', message: 'May every day bring new happiness.', anim: 'slideRight', layout: 'right' },
+      { title: 'Sapne Poore Hon ✨', message: 'May all your wishes and dreams come true.', anim: 'zoomIn', layout: 'center' },
+      { title: 'Beautiful Year Ahead 🌺', message: 'Wishing you a beautiful year full of love and laughter.<br><br><strong style="color:#ffd700;font-size:1.2em">Lots of love! ❤️</strong>', anim: 'fadeUp', layout: 'center' }
+    ],
+    final: { title: 'Happy New Year 2027 Pyari Mausi Ji! ❤️', message: 'आपका आशीर्वाद और प्यार हमेशा हमारे साथ रहे।' }
+  }
+};
+
+const MOODS = {
+  family:      { scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33], pattern: [0, 2, 4, 6, 5, 4, 3, 2, 1, 3, 5, 4, 2, 0], tempo: 780, duration: 1.5, wave: 'sine', gain: 0.13 },
+  warm:        { scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25], pattern: [0, 2, 4, 5, 4, 3, 2, 1, 3, 5, 4, 2], tempo: 700, duration: 1.4, wave: 'sine', gain: 0.14 },
+  royal:       { scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 783.99], pattern: [0, 2, 4, 6, 5, 3, 1, 3, 5, 4, 2, 0], tempo: 620, duration: 1.2, wave: 'triangle', gain: 0.11 },
+  dreamy:      { scale: [293.66, 329.63, 369.99, 415.30, 440.00, 493.88, 554.37], pattern: [0, 3, 1, 4, 2, 5, 3, 6, 4, 2, 0, 3], tempo: 820, duration: 1.6, wave: 'sine', gain: 0.12 },
+  energetic:   { scale: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00], pattern: [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 4, 5], tempo: 420, duration: 0.85, wave: 'triangle', gain: 0.1 },
+  traditional: { scale: [349.23, 392.00, 440.00, 466.16, 523.25, 587.33, 659.25], pattern: [0, 2, 4, 6, 5, 4, 2, 1, 3, 5, 4, 2], tempo: 660, duration: 1.3, wave: 'triangle', gain: 0.12 },
+  romantic:    { scale: [329.63, 369.99, 415.30, 493.88, 622.25, 659.25], pattern: [0, 1, 2, 3, 4, 3, 2, 1, 0, 2, 4, 5, 4, 2], tempo: 860, duration: 1.7, wave: 'sine', gain: 0.12 },
+  grand:       { scale: [261.63, 329.63, 392.00, 523.25, 587.33, 783.99], pattern: [0, 2, 3, 5, 4, 3, 1, 3, 5, 4, 2, 0], tempo: 700, duration: 1.5, wave: 'triangle', gain: 0.11 }
+};
+
+class AudioEngine {
+  constructor() { this.ctx = null; this.master = null; this.musicBus = null; this.sfxBus = null; this.musicEnabled = true; this.sfxEnabled = true; this.musicPlaying = false; this.musicTimer = null; this.currentMood = null; }
+  ensureContext() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.65; this.master.connect(this.ctx.destination);
+      this.musicBus = this.ctx.createGain(); this.musicBus.gain.value = 0.32; this.musicBus.connect(this.master);
+      this.sfxBus = this.ctx.createGain(); this.sfxBus.gain.value = 0.85; this.sfxBus.connect(this.master);
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+  }
+  playTone(freq, start, duration, wave, gain, bus) {
+    if (!this.ctx) return;
+    const osc = this.ctx.createOscillator(); const g = this.ctx.createGain();
+    osc.type = wave; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(gain, start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0008, start + duration);
+    osc.connect(g); g.connect(bus); osc.start(start); osc.stop(start + duration + 0.05);
+  }
+  startMusic(moodKey) {
+    this.ensureContext(); if (!this.musicEnabled) return;
+    this.stopMusic(); this.currentMood = moodKey; this.musicPlaying = true;
+    const mood = MOODS[moodKey] || MOODS.warm; let step = 0;
+    const schedule = () => {
+      if (!this.musicPlaying || !this.musicEnabled) return;
+      const now = this.ctx.currentTime + 0.05;
+      const idx = mood.pattern[step % mood.pattern.length];
+      const freq = mood.scale[idx % mood.scale.length];
+      this.playTone(freq, now, mood.duration, mood.wave, mood.gain, this.musicBus);
+      this.playTone(freq / 2, now, mood.duration * 1.4, 'sine', mood.gain * 0.5, this.musicBus);
+      step++; this.musicTimer = setTimeout(schedule, mood.tempo);
+    };
+    schedule();
+  }
+  stopMusic() { this.musicPlaying = false; this.currentMood = null; if (this.musicTimer) { clearTimeout(this.musicTimer); this.musicTimer = null; } }
+  playSiren() {
+    this.ensureContext(); if (!this.sfxEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator(); const g = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(350, now);
+    osc.frequency.linearRampToValueAtTime(1100, now + 0.25);
+    osc.frequency.linearRampToValueAtTime(600, now + 0.5);
+    osc.frequency.linearRampToValueAtTime(1200, now + 0.75);
+    osc.frequency.linearRampToValueAtTime(500, now + 1.0);
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(0.32, now + 0.04);
+    g.gain.setValueAtTime(0.32, now + 0.9); g.gain.linearRampToValueAtTime(0, now + 1.15);
+    osc.connect(g); g.connect(this.sfxBus); osc.start(now); osc.stop(now + 1.2);
+  }
+  playFirework() {
+    this.ensureContext(); if (!this.sfxEnabled || !this.ctx) return;
+    const ctx = this.ctx; const now = ctx.currentTime; const dur = 0.55;
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) { const t = i / data.length; data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.5); }
+    const src = ctx.createBufferSource(); src.buffer = buffer;
+    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1100;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.42, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(filter); filter.connect(g); g.connect(this.sfxBus); src.start(now);
+  }
+  playTransition() {
+    this.ensureContext(); if (!this.sfxEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.playTone(880, now, 0.3, 'sine', 0.15, this.sfxBus);
+    this.playTone(1320, now + 0.06, 0.25, 'sine', 0.1, this.sfxBus);
+  }
+  playCelebration() {
+    this.ensureContext(); if (!this.sfxEnabled || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    notes.forEach((f, i) => this.playTone(f, now + i * 0.09, 0.6, 'triangle', 0.22, this.sfxBus));
+    setTimeout(() => this.playSiren(), 600);
+  }
+}
+
+class ParticleSystem {
+  constructor(canvas) {
+    this.canvas = canvas; this.ctx = canvas.getContext('2d');
+    this.particles = []; this.confetti = []; this.fireworks = []; this.stars = [];
+    this.running = false; this.lastTime = 0;
+    this.isMobile = window.matchMedia('(max-width: 768px)').matches;
+    this.resize(); window.addEventListener('resize', () => this.resize());
+    this.initStars(); this.start();
+  }
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.W = window.innerWidth; this.H = window.innerHeight;
+    this.canvas.width = this.W * dpr; this.canvas.height = this.H * dpr;
+    this.canvas.style.width = this.W + 'px'; this.canvas.style.height = this.H + 'px';
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  initStars() {
+    this.stars = []; const count = this.isMobile ? 60 : 100;
+    for (let i = 0; i < count; i++) this.stars.push({ x: Math.random() * this.W, y: Math.random() * this.H, r: Math.random() * 1.5 + 0.3, a: Math.random() * 0.7 + 0.2, twinkle: Math.random() * Math.PI * 2, speed: Math.random() * 0.025 + 0.005 });
+  }
+  start() {
+    if (this.running) return; this.running = true; this.lastTime = performance.now();
+    const loop = (t) => { if (!this.running) return; const dt = Math.min((t - this.lastTime) / 16.67, 3); this.lastTime = t; this.update(dt); this.render(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  update(dt) {
+    for (const s of this.stars) s.twinkle += s.speed * dt;
+    for (let i = this.fireworks.length - 1; i >= 0; i--) {
+      const fw = this.fireworks[i]; fw.life -= dt * 0.016;
+      if (fw.life <= 0) { this.fireworks.splice(i, 1); continue; }
+      for (const p of fw.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 0.045 * dt; p.vx *= 0.985; p.vy *= 0.985; p.life -= dt * 0.02; }
+    }
+    for (let i = this.confetti.length - 1; i >= 0; i--) {
+      const c = this.confetti[i]; c.y += c.vy * dt; c.x += c.vx * dt + Math.sin(c.rot + c.y * 0.02) * 0.6;
+      c.rot += c.vr * dt; c.life -= dt * 0.004;
+      if (c.y > this.H + 30 || c.life <= 0) this.confetti.splice(i, 1);
+    }
+  }
+  render() {
+    const ctx = this.ctx; ctx.clearRect(0, 0, this.W, this.H);
+    for (const s of this.stars) { const a = s.a * (0.5 + 0.5 * Math.sin(s.twinkle)); ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; ctx.fill(); }
+    for (const fw of this.fireworks) { for (const p of fw.particles) { if (p.life <= 0) continue; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fillStyle = 'rgba(' + p.r + ',' + p.g + ',' + p.b + ',' + Math.max(0, p.life).toFixed(3) + ')'; ctx.fill(); } }
+    for (const c of this.confetti) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.fillStyle = c.color; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore(); }
+  }
+  addFirework(x, y, palette) {
+    const colors = palette || [[255, 215, 0], [255, 107, 157], [100, 200, 255], [255, 150, 50], [200, 100, 255], [255, 255, 255]];
+    const count = this.isMobile ? 42 : 64; const particles = [];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+      const speed = 1.8 + Math.random() * 3.2;
+      const col = colors[Math.floor(Math.random() * colors.length)];
+      particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, size: 1 + Math.random() * 2, r: col[0], g: col[1], b: col[2], life: 1 + Math.random() * 0.5 });
+    }
+    this.fireworks.push({ particles, life: 1.25 });
+  }
+  addConfetti(count) {
+    count = count || (this.isMobile ? 50 : 90);
+    const colors = ['#ffd700', '#ff6b9d', '#ff4d6d', '#f8b500', '#ffb347', '#f7e7ce', '#ffffff', '#c8a2ff', '#00d4ff'];
+    for (let i = 0; i < count; i++) this.confetti.push({ x: Math.random() * this.W, y: -20 - Math.random() * 100, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.18, color: colors[Math.floor(Math.random() * colors.length)], life: 1 });
+  }
+  clearAll() { this.fireworks = []; this.confetti = []; }
+}
+
+/* ============ APP ============ */
+class App {
+  constructor() {
+    this.audio = new AudioEngine();
+    this.particles = new ParticleSystem(document.getElementById('particles'));
+    this.state = { currentScreen: 'countdown', currentMember: null, currentWishIndex: 0 };
+    this.intervals = [];
+    this.countdownTarget = this.getCountdownTarget();
+  }
+  getCountdownTarget() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('test') === '1') return Date.now() + 6000;
+    if (params.get('skip') === '1') return Date.now() - 1000;
+    return new Date(2027, 0, 1, 0, 0, 0).getTime();
+  }
+  init() {
+    this.render();
+    const resumeAudio = () => { this.audio.ensureContext(); document.removeEventListener('pointerdown', resumeAudio); document.removeEventListener('keydown', resumeAudio); };
+    document.addEventListener('pointerdown', resumeAudio); document.addEventListener('keydown', resumeAudio);
+  }
+  clearIntervals() { this.intervals.forEach(id => clearInterval(id)); this.intervals = []; }
+  render() {
+    this.clearIntervals();
+    const app = document.getElementById('app'); app.innerHTML = '';
+    let screen;
+    switch (this.state.currentScreen) {
+      case 'countdown':   screen = this.renderCountdown(); break;
+      case 'celebration': screen = this.renderCelebration(); break;
+      case 'family':      screen = this.renderFamily(); break;
+      case 'wish':        screen = this.renderWish(); break;
+      case 'final':       screen = this.renderFinal(); break;
+      default:            screen = this.renderCountdown();
+    }
+    app.appendChild(screen); this.attachIntervals();
+  }
+
+  renderCountdown() {
+    const el = document.createElement('div');
+    el.className = 'screen countdown-screen';
+    el.innerHTML =
+      '<div class="countdown-content">' +
+      '<div class="countdown-badge">🎆 New Year 2027 🎆</div>' +
+      '<h1 class="countdown-title">Countdown to 2027</h1>' +
+      '<p class="countdown-subtitle">The celebration begins in...</p>' +
+      '<div class="countdown-grid">' +
+      '<div class="countdown-unit"><div class="countdown-num" id="cd-days">00</div><div class="countdown-label">Days</div></div>' +
+      '<div class="countdown-unit"><div class="countdown-num" id="cd-hours">00</div><div class="countdown-label">Hours</div></div>' +
+      '<div class="countdown-unit"><div class="countdown-num" id="cd-mins">00</div><div class="countdown-label">Minutes</div></div>' +
+      '<div class="countdown-unit"><div class="countdown-num" id="cd-secs">00</div><div class="countdown-label">Seconds</div></div>' +
+      '</div>' +
+      '<p class="countdown-note">Get ready for a beautiful family celebration ❤️</p>' +
+      '<div class="signature countdown-signature">Best Wishes By Himanshu</div>' +
+      '</div>';
+    return el;
+  }
+  tickCountdown() {
+    const diff = this.countdownTarget - Date.now();
+    if (diff <= 0) { this.startCelebration(); return; }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const set = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = String(val).padStart(2, '0'); };
+    set('cd-days', d); set('cd-hours', h); set('cd-mins', m); set('cd-secs', s);
+  }
+  startCelebration() {
+    this.clearIntervals();
+    this.state.currentScreen = 'celebration';
+    this.render();
+    this.audio.ensureContext();
+    this.audio.playCelebration();
+    this.particles.addConfetti(140);
+    for (let i = 0; i < 8; i++) setTimeout(() => {
+      this.particles.addFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.55);
+      this.audio.playFirework();
+    }, i * 280);
+    setTimeout(() => {
+      if (this.state.currentScreen === 'celebration') { this.state.currentScreen = 'family'; this.render(); }
+    }, 5500);
+  }
+  renderCelebration() {
+    const el = document.createElement('div');
+    el.className = 'screen celebration-screen';
+    el.innerHTML =
+      '<div class="celebration-content">' +
+      '<div class="celebration-fireworks-emoji">🎆</div>' +
+      '<h1 class="celebration-happy">🎆 HAPPY NEW YEAR 2027 🎆</h1>' +
+      '<p class="celebration-welcome">Welcome to Our Beautiful Family Celebration ❤️</p>' +
+      '<div class="signature" style="margin-top:24px;animation-delay:0.8s">Best Wishes By Himanshu</div>' +
+      '</div>';
+    return el;
+  }
+
+  renderFamily() {
+    const el = document.createElement('div');
+    el.className = 'screen family-screen';
+    el.innerHTML = '<div class="family-content"><h1 class="family-title">Choose Your Special Person ❤️</h1><p class="family-subtitle">Har apne ke liye ek special New Year surprise!</p><div class="family-grid" id="family-grid"></div><div class="signature family-footer-signature">Best Wishes By Himanshu</div></div>';
+    const grid = el.querySelector('#family-grid');
+    Object.values(FAMILY).forEach(member => {
+      const card = document.createElement('button');
+      card.className = 'family-card' + (member.featured ? ' family-card-featured' : '');
+      card.setAttribute('aria-label', 'Open wishes for ' + member.name);
+      card.style.setProperty('--card-gradient', member.theme.cardGradient);
+      card.style.setProperty('--card-primary', member.theme.primary);
+      card.style.setProperty('--card-glow', member.theme.glow);
+      card.innerHTML = '<div class="family-card-emoji">' + member.emoji + '</div><div class="family-card-name">' + member.name + '</div><div class="family-card-hint">Tap to open →</div>';
+      card.addEventListener('click', () => this.openMember(member.id));
+      grid.appendChild(card);
+    });
+    return el;
+  }
+
+  renderWish() {
+    const member = FAMILY[this.state.currentMember];
+    const idx = this.state.currentWishIndex; const total = member.screens.length;
+    const wish = member.screens[idx];
+    const el = document.createElement('div');
+    el.className = 'screen wish-screen';
+    el.style.setProperty('--accent', member.theme.primary);
+    el.style.setProperty('--accent2', member.theme.secondary);
+    el.style.setProperty('--accent-glow', member.theme.glow);
+    el.style.background = member.theme.bgGradient;
+    el.innerHTML =
+      '<div class="wish-topbar"><button class="wish-back" id="wish-back" aria-label="Back to family">← Family</button><div class="wish-audio"><button class="audio-btn" id="btn-music" aria-label="Toggle music">🎵</button><button class="audio-btn" id="btn-sfx" aria-label="Toggle sound effects">🔊</button></div></div>' +
+      '<div class="wish-progress"><div class="wish-progress-bar"><div class="wish-progress-fill" style="width: ' + ((idx + 1) / total * 100) + '%"></div></div><div class="wish-progress-text">' + (idx + 1) + ' / ' + total + '</div></div>' +
+      '<div class="wish-content ' + wish.layout + '" data-anim="' + wish.anim + '"><div class="wish-emoji">' + member.emoji + '</div><h2 class="wish-title">' + wish.title + '</h2><p class="wish-message">' + wish.message + '</p></div>' +
+      '<div class="wish-nav"><button class="wish-btn prev" id="wish-prev"' + (idx === 0 ? ' disabled' : '') + '>← Previous</button><button class="wish-btn next" id="wish-next">' + (idx === total - 1 ? 'Final Celebration 🎆' : 'Next →') + '</button></div>';
+    el.querySelector('#wish-back').addEventListener('click', () => this.goToFamily());
+    el.querySelector('#wish-prev').addEventListener('click', () => this.prevWish());
+    el.querySelector('#wish-next').addEventListener('click', () => this.nextWish());
+    el.querySelector('#btn-music').addEventListener('click', () => this.toggleMusic());
+    el.querySelector('#btn-sfx').addEventListener('click', () => this.toggleSfx());
+    this.updateAudioButtons(el);
+    return el;
+  }
+
+  renderFinal() {
+    const member = FAMILY[this.state.currentMember];
+    const el = document.createElement('div');
+    el.className = 'screen final-screen';
+    el.style.setProperty('--accent', member.theme.primary);
+    el.style.background = member.theme.bgGradient;
+    el.innerHTML =
+      '<div class="final-content">' +
+      '<div class="final-emoji">' + member.emoji + '</div>' +
+      '<h1 class="final-title">🎆 HAPPY NEW YEAR 2027 🎆</h1>' +
+      '<h2 class="final-name">' + member.final.title + '</h2>' +
+      '<p class="final-message">' + member.final.message + '</p>' +
+      '<p class="final-love">Lots of Love & Best Wishes ❤️</p>' +
+      '<div class="signature final-signature">Best Wishes By Himanshu</div>' +
+      '<div class="final-buttons"><button class="final-btn watch-again" id="btn-watch">❤️ Watch Again</button><button class="final-btn back-family" id="btn-back">🏠 Back to Family</button></div>' +
+      '<div class="final-audio"><button class="audio-btn" id="btn-music" aria-label="Toggle music">🎵</button><button class="audio-btn" id="btn-sfx" aria-label="Toggle sound effects">🔊</button></div>' +
+      '</div>';
+    el.querySelector('#btn-watch').addEventListener('click', () => this.watchAgain());
+    el.querySelector('#btn-back').addEventListener('click', () => this.goToFamily());
+    el.querySelector('#btn-music').addEventListener('click', () => this.toggleMusic());
+    el.querySelector('#btn-sfx').addEventListener('click', () => this.toggleSfx());
+    this.updateAudioButtons(el);
+    setTimeout(() => {
+      this.audio.playCelebration(); this.particles.addConfetti(120);
+      for (let i = 0; i < 6; i++) setTimeout(() => this.particles.addFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.55), i * 220);
+    }, 200);
+    return el;
+  }
+
+  openMember(memberId) {
+    this.state.currentMember = memberId;
+    this.state.currentWishIndex = 0;
+    this.state.currentScreen = 'wish';
+    const member = FAMILY[memberId];
+    this.audio.ensureContext();
+    this.audio.playSiren();
+    this.audio.startMusic(member.musicMood);
+    this.particles.addConfetti(25);
+    this.particles.addFirework(window.innerWidth / 2, window.innerHeight / 3);
+    this.render();
+  }
+  nextWish() {
+    const member = FAMILY[this.state.currentMember];
+    if (this.state.currentWishIndex >= member.screens.length - 1) {
+      this.state.currentScreen = 'final';
+      this.particles.clearAll();
+      this.render();
+    } else {
+      this.state.currentWishIndex++;
+      this.audio.playTransition();
+      this.render();
+    }
+  }
+  prevWish() {
+    if (this.state.currentWishIndex > 0) {
+      this.state.currentWishIndex--;
+      this.audio.playTransition();
+      this.render();
+    }
+  }
+  watchAgain() {
+    this.state.currentWishIndex = 0;
+    this.state.currentScreen = 'wish';
+    this.particles.clearAll();
+    this.audio.playTransition();
+    this.render();
+  }
+  goToFamily() {
+    this.audio.stopMusic();
+    this.state.currentMember = null;
+    this.state.currentWishIndex = 0;
+    this.state.currentScreen = 'family';
+    this.particles.clearAll();
+    this.render();
+  }
+  toggleMusic() {
+    this.audio.musicEnabled = !this.audio.musicEnabled;
+    if (!this.audio.musicEnabled) this.audio.stopMusic();
+    else if ((this.state.currentScreen === 'wish' || this.state.currentScreen === 'final') && this.state.currentMember) {
+      this.audio.ensureContext();
+      this.audio.startMusic(FAMILY[this.state.currentMember].musicMood);
+    }
+    this.updateAudioButtons(document);
+  }
+  toggleSfx() { this.audio.sfxEnabled = !this.audio.sfxEnabled; this.updateAudioButtons(document); }
+  updateAudioButtons(root) {
+    const musicBtn = root.querySelector('#btn-music'); const sfxBtn = root.querySelector('#btn-sfx');
+    if (musicBtn) { musicBtn.classList.toggle('off', !this.audio.musicEnabled); musicBtn.textContent = this.audio.musicEnabled ? '🎵' : '🔇'; }
+    if (sfxBtn) { sfxBtn.classList.toggle('off', !this.audio.sfxEnabled); sfxBtn.textContent = this.audio.sfxEnabled ? '🔊' : '🔈'; }
+  }
+  attachIntervals() {
+    const screen = this.state.currentScreen;
+    if (screen === 'countdown') {
+      this.tickCountdown();
+      this.intervals.push(setInterval(() => this.tickCountdown(), 1000));
+    }
+    if (screen === 'celebration') {
+      this.intervals.push(setInterval(() => {
+        this.particles.addFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.55);
+        this.audio.playFirework();
+      }, 750));
+      this.intervals.push(setInterval(() => this.particles.addConfetti(35), 2200));
+    }
+    if (screen === 'family') {
+      this.intervals.push(setInterval(() => {
+        this.particles.addFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.55);
+        this.audio.playFirework();
+      }, 1600));
+      this.intervals.push(setInterval(() => this.particles.addConfetti(18), 3200));
+    }
+    if (screen === 'final') {
+      this.intervals.push(setInterval(() => {
+        this.particles.addFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.55);
+        this.audio.playFirework();
+      }, 900));
+      this.intervals.push(setInterval(() => this.particles.addConfetti(28), 1800));
+    }
+  }
+}
+
+const app = new App();
+app.init();
+window.__ny2027 = app;
+window.addEventListener('beforeunload', () => { app.audio.stopMusic(); app.clearIntervals(); });
+</script>
+</body>
+</html>
